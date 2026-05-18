@@ -69,7 +69,6 @@ export default function IsiMateri() {
 
   const handleDelete = async (id) => {
 
-    console.log("ID diterima di handleDelete:", id);
     const result = await Swal.fire({
       title: "Apakah kamu yakin?",
       text: "Data ini akan dihapus permanen!",
