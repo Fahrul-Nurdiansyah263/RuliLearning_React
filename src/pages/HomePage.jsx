@@ -33,10 +33,16 @@ export default function HomePage() {
     setIsLoading(true);
     setError(null);
     try {
-      const { data, error: fetchError } = await supabase
+      const fetchPromise = supabase
         .from("kategori_materi")
         .select("*")
         .order("created_at", { ascending: false });
+
+      const timeOutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Simulated fetch error")), 5000)
+      );
+
+      const { data, error: fetchError } = await Promise.race([fetchPromise, timeOutPromise]);
 
       if (fetchError) throw fetchError;
 

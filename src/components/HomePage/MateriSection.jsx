@@ -21,13 +21,13 @@ export default function MateriSection({ isLoading, error, kategoriList, onRetry,
         {error && (
           <div className="max-w-md mx-auto my-8 bg-red-50 text-red-900 border-4 border-[#1E1E1E] p-6 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,30,30,1)] text-center space-y-4">
             <AlertTriangle size={40} className="text-red-600 mx-auto" />
-            <h4 className="font-extrabold text-lg">Gagal Memuat Data</h4>
+            <h4 className="font-extrabold text-lg">Jika tidak ada materi mungkin karena DATABASE SUPABASE PAUSE dikarenakan ini FREE TIER</h4>
             <p className="text-xs font-medium text-red-700">{error}</p>
             <button
               onClick={onRetry}
               className="bg-white border-2 border-[#1E1E1E] font-bold px-4 py-2 hover:bg-stone-50 transition-colors text-xs rounded shadow-[2px_2px_0px_0px_rgba(30,30,30,1)] inline-flex items-center gap-1.5"
             >
-              Coba Lagi
+              Silahkan hubungi administrator untuk mengunggah topik materi pertama lewat panel kelola!
             </button>
           </div>
         )}
@@ -40,31 +40,20 @@ export default function MateriSection({ isLoading, error, kategoriList, onRetry,
             ))}
           </div>
         ) : (
-          <>
-            {!error && (
-              kategoriList.length > 0 ? (
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                  {kategoriList.map((kategori) => (
-                    <KategoriCard
-                      key={kategori.id}
-                      kategori={kategori}
-                      onNavigate={() => onNavigate(kategori.id)}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="bg-[#FAF9F5] border-4 border-dashed border-[#1E1E1E] text-center py-20 rounded-xl max-w-xl mx-auto space-y-3 shadow-[4px_4px_0px_0px_rgba(30,30,30,1)]">
-                  <span className="text-5xl block">📭</span>
-                  <p className="text-stone-600 font-extrabold text-lg">
-                    Belum ada kategori yang ditambahkan.
-                  </p>
-                  <p className="text-xs text-stone-500 max-w-xs mx-auto">
-                    Sila hubungi administrator untuk mengunggah topik materi pertama lewat panel kelola!
-                  </p>
-                </div>
-              )
+          <div>
+            {kategoriList.length > 0 && (
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {kategoriList.map((kategori) => (
+                  <KategoriCard
+                    key={kategori.id}
+                    kategori={kategori}
+                    onNavigate={() => onNavigate(kategori.id)}
+                  />
+                ))}
+              </div>
             )}
-          </>
+          </div>
+
         )}
 
       </div>

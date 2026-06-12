@@ -29,7 +29,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="max-w-xl text-lg md:text-xl font-semibold text-stone-600 mb-10 leading-relaxed">
-          Ubah baris kode dan konsep abstrak yang membingungkan menjadi pemahaman visual yang taktil, logis, dan nyata.
+          Ubah objek viusal menjadi pembelajaran yang nyata.
         </p>
 
         <a
