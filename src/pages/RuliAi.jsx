@@ -165,7 +165,7 @@ export default function RuliAi() {
 
           <div className="hidden sm:block">
             <span className="bg-[#E0E7FF] text-[#1E1B4B] border-2 border-[#1E1E1E] px-3 py-1 text-xs font-mono font-black rounded shadow-[2px_2px_0px_0px_rgba(30,30,30,1)]">
-              Model: Gemini Pro Spasial
+              Model: Gemini 2.5 Flash
             </span>
           </div>
         </div>
